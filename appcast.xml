@@ -1,0 +1,71 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>DFP Blueprint</title>
+        <item>
+            <title>3.6</title>
+            <pubDate>Fri, 04 Sep 2026 16:41:05 -0700</pubDate>
+            <link>https://github.com/danefros/DFP-Blueprint-Releases</link>
+            <sparkle:version>37</sparkle:version>
+            <sparkle:shortVersionString>3.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<style>
+.bp-whatsnew { font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  color: #1a1a1a; margin: 0; padding: 4px 2px 12px; }
+.bp-whatsnew h1 { font-size: 15px; margin: 0 0 2px; color: #1f4e79; }
+.bp-whatsnew .version { font-size: 11px; color: #6b6b6b; margin: 0 0 14px; }
+.bp-whatsnew h2 { font-size: 13px; margin: 18px 0 6px; color: #1a1a1a;
+  border-bottom: 1px solid #dcdcdc; padding-bottom: 3px; }
+.bp-whatsnew h3 { font-size: 12px; margin: 14px 0 5px; color: #3a3a3a; }
+.bp-whatsnew p { margin: 0 0 10px; }
+.bp-whatsnew ul { margin: 0 0 10px; padding-left: 20px; }
+.bp-whatsnew li { margin: 0 0 7px; }
+.bp-whatsnew .note { border-left: 3px solid #1f4e79; background: #eef3f8;
+  padding: 7px 10px; margin: 0 0 12px; }
+.bp-whatsnew .note b { color: #1f4e79; }
+@media (prefers-color-scheme: dark) {
+  .bp-whatsnew { color: #e8e8e8; }
+  .bp-whatsnew h1 { color: #7fb2e5; }
+  .bp-whatsnew h2 { color: #f2f2f2; border-bottom-color: #444; }
+  .bp-whatsnew h3 { color: #cfcfcf; }
+  .bp-whatsnew .version { color: #9a9a9a; }
+  .bp-whatsnew .note { background: #1e2c3a; border-left-color: #7fb2e5; }
+  .bp-whatsnew .note b { color: #7fb2e5; }
+}
+</style>
+<div class="bp-whatsnew">
+<h1>What's new in Blueprint 3.6</h1>
+<p class="version">Version 3.6 · September 2026</p>
+<p>Blueprint updates itself now. That is the whole release.</p>
+<p>Until now every build arrived as a disk image you had to be sent, download and drag into place, which means the version anybody is actually running is whichever one they last got round to installing. Blueprint now asks whether there is a newer build, tells you what changed, and installs it for you.</p>
+<p class="note"><b>This build is the last one you have to install by hand</b> An update can only reach a copy that already knows how to look for one, so this version still arrives as a disk image. Every version after it will offer itself.</p>
+<p class="note"><b>Nothing about the app itself changed</b> No maths, no export, no file format. Shows saved in 3.6 open in 3.2 and later exactly as before.</p>
+<h2>Updates</h2>
+<p>Blueprint checks for a new build when it starts, and once a day after that. If there is one, it says so and shows you what changed before you decide.</p>
+<ul>
+<li>Help ▸ Check for Updates… asks straight away, whenever you want to know.</li>
+<li>Settings has an Updates section: turn the automatic checking off, or check from there.</li>
+<li>Installing is one button. The app replaces itself and relaunches.</li>
+</ul>
+<p>You can say no. Nothing installs without you pressing Install, and turning the automatic check off leaves the menu item working.</p>
+<h3>What it sends</h3>
+<p>One request to a public file on GitHub, asking what the newest build is. Nothing about you, your machine or your shows goes with it — no identifier, no version census, no usage of any kind. There is no telemetry in Blueprint and this did not add any.</p>
+<h3>What it refuses</h3>
+<p>An update has to pass two separate checks before it is allowed to replace the app, and either one failing stops it:</p>
+<ul>
+<li>It must be signed with the DF Productions key — the same key that signs every app in the suite, and one that never leaves the machine these builds are cut on.</li>
+<li>It must carry a valid Developer ID signature matching the copy already installed, and be notarised by Apple.</li>
+</ul>
+<p>A download that has been tampered with, swapped, or built by somebody else fails both. There is no override and no "install anyway".</p>
+<p class="note"><b>This is also why the disk image is still worth keeping</b> The update path replaces an app that is already installed and already trusted. A brand-new install still comes from the disk image, which carries the documents beside it.</p>
+<h2>Also in this release</h2>
+<ul>
+<li>The release notes you are reading and the ones inside the update window are now generated from the same source, so they cannot disagree about what changed.</li>
+</ul>
+</div>
+]]></description>
+            <enclosure url="https://github.com/danefros/DFP-Blueprint-Releases/releases/download/v3.6-b37/DFP-Blueprint-3.6-b37.zip" length="6265077" type="application/octet-stream" sparkle:edSignature="JheTKYa6D5vSsFi1Ze41EdI7TkOLnBJc4HV7EzBR7o3GncyAWCT4PYy2/AwTallWFnAtTl0FvmEPzRO6jzFdAw=="/>
+        </item>
+    </channel>
+</rss>
