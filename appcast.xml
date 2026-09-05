@@ -3,11 +3,11 @@
     <channel>
         <title>DFP Blueprint</title>
         <item>
-            <title>3.6</title>
-            <pubDate>Fri, 04 Sep 2026 16:41:05 -0700</pubDate>
+            <title>3.7</title>
+            <pubDate>Fri, 04 Sep 2026 22:28:44 -0700</pubDate>
             <link>https://github.com/danefros/DFP-Blueprint-Releases</link>
-            <sparkle:version>37</sparkle:version>
-            <sparkle:shortVersionString>3.6</sparkle:shortVersionString>
+            <sparkle:version>38</sparkle:version>
+            <sparkle:shortVersionString>3.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<style>
@@ -35,37 +35,25 @@
 }
 </style>
 <div class="bp-whatsnew">
-<h1>What's new in Blueprint 3.6</h1>
-<p class="version">Version 3.6 · September 2026</p>
-<p>Blueprint updates itself now. That is the whole release.</p>
-<p>Until now every build arrived as a disk image you had to be sent, download and drag into place, which means the version anybody is actually running is whichever one they last got round to installing. Blueprint now asks whether there is a newer build, tells you what changed, and installs it for you.</p>
-<p class="note"><b>This build is the last one you have to install by hand</b> An update can only reach a copy that already knows how to look for one, so this version still arrives as a disk image. Every version after it will offer itself.</p>
-<p class="note"><b>Nothing about the app itself changed</b> No maths, no export, no file format. Shows saved in 3.6 open in 3.2 and later exactly as before.</p>
-<h2>Updates</h2>
-<p>Blueprint checks for a new build when it starts, and once a day after that. If there is one, it says so and shows you what changed before you decide.</p>
+<h1>What's new in Blueprint 3.7</h1>
+<p class="version">Version 3.7 · September 2026</p>
+<p>One fix: clicking a screen in a Working Map or an Output Map now lands where you clicked.</p>
+<p>On a large map it did not. Every click was read about 38 points away from the pointer, and because the canvas is zoomed out, that error grew the further out you were — at a whole-stage map fitted to the window it worked out at more than 500 pixels. Wide screens are big enough to swallow that and still take the click. Narrow ones are not, which is why the small outside screens were the ones that would not select, and why zooming in fixed it: it shrinks the error.</p>
+<p class="note"><b>The same fault stopped screens being dragged</b> Moving a screen picks it up with the same click, so a screen you could not select was also a screen you could not drag — even when it was already selected and outlined.</p>
+<p>Nothing else changed, and nothing about your shows changed.</p>
+<h2>Selecting and moving screens</h2>
 <ul>
-<li>Help ▸ Check for Updates… asks straight away, whenever you want to know.</li>
-<li>Settings has an Updates section: turn the automatic checking off, or check from there.</li>
-<li>Installing is one button. The app replaces itself and relaunches.</li>
+<li>A click selects the screen under the pointer, at any zoom, on maps of any size.</li>
+<li>A screen can be dragged from wherever it is, without zooming in first.</li>
+<li>Output Maps had the same fault and are fixed with it. It showed up less there because those maps are not zoomed out as far.</li>
 </ul>
-<p>You can say no. Nothing installs without you pressing Install, and turning the automatic check off leaves the menu item working.</p>
-<h3>What it sends</h3>
-<p>One request to a public file on GitHub, asking what the newest build is. Nothing about you, your machine or your shows goes with it — no identifier, no version census, no usage of any kind. There is no telemetry in Blueprint and this did not add any.</p>
-<h3>What it refuses</h3>
-<p>An update has to pass two separate checks before it is allowed to replace the app, and either one failing stops it:</p>
-<ul>
-<li>It must be signed with the DF Productions key — the same key that signs every app in the suite, and one that never leaves the machine these builds are cut on.</li>
-<li>It must carry a valid Developer ID signature matching the copy already installed, and be notarised by Apple.</li>
-</ul>
-<p>A download that has been tampered with, swapped, or built by somebody else fails both. There is no override and no "install anyway".</p>
-<p class="note"><b>This is also why the disk image is still worth keeping</b> The update path replaces an app that is already installed and already trusted. A brand-new install still comes from the disk image, which carries the documents beside it.</p>
-<h2>Also in this release</h2>
-<ul>
-<li>The release notes you are reading and the ones inside the update window are now generated from the same source, so they cannot disagree about what changed.</li>
-</ul>
+<p class="note"><b>If you had worked around this</b> Anyone who had got used to zooming in before touching a screen can stop. Nothing about the workaround was doing harm, and layouts built that way are unaffected.</p>
+<h3>Why it came back</h3>
+<p>This was reported once before, in August, and a fix went out for it. That fix was wrong — it was reasoned through rather than measured, and the error it was meant to remove was still there in every click. It went unnoticed because the maps in use at the time were small enough for the screens to absorb it.</p>
+<p>This time the app was instrumented to print where it thought a click had landed, and driven against the reported show until the numbers agreed with the pointer. The fix is verified by that measurement rather than by argument.</p>
 </div>
 ]]></description>
-            <enclosure url="https://github.com/danefros/DFP-Blueprint-Releases/releases/download/v3.6-b37/DFP-Blueprint-3.6-b37.zip" length="6265077" type="application/octet-stream" sparkle:edSignature="JheTKYa6D5vSsFi1Ze41EdI7TkOLnBJc4HV7EzBR7o3GncyAWCT4PYy2/AwTallWFnAtTl0FvmEPzRO6jzFdAw=="/>
+            <enclosure url="https://github.com/danefros/DFP-Blueprint-Releases/releases/download/v3.7-b38/DFP-Blueprint-3.7-b38.zip" length="6254500" type="application/octet-stream" sparkle:edSignature="pblgujg1DjOPVckeDUg44LL7KuDSGEFBmgOrOnt2xOE+bKLO6c7VXZT/CkSioCX0vuFIcQ6JCWnrpHuyGvugAQ=="/>
         </item>
     </channel>
 </rss>
