@@ -3,11 +3,11 @@
     <channel>
         <title>DFP Blueprint</title>
         <item>
-            <title>3.8</title>
-            <pubDate>Wed, 18 Nov 2026 20:45:54 -0600</pubDate>
+            <title>4.0</title>
+            <pubDate>Mon, 30 Nov 2026 09:37:02 -0800</pubDate>
             <link>https://github.com/danefros/DFP-Blueprint-Releases</link>
-            <sparkle:version>39</sparkle:version>
-            <sparkle:shortVersionString>3.8</sparkle:shortVersionString>
+            <sparkle:version>58</sparkle:version>
+            <sparkle:shortVersionString>4.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<style>
@@ -35,23 +35,58 @@
 }
 </style>
 <div class="bp-whatsnew">
-<h1>What's new in Blueprint 3.8</h1>
-<p class="version">Version 3.8 · November 2026</p>
-<p>One fix: on a Surface with a split row, the box around the Surface Info block — the name and resolution burned into the map — sat below the text instead of around it.</p>
-<p class="note"><b>The maps you exported were always correct</b> The text itself was drawn in the right place. Only the dashed box you see when you select it was wrong, so nothing you have already delivered is affected.</p>
-<p>It did matter when you went to move it, though. Dragging the block starts from where the app thinks it is, so on a split-row Surface it jumped by the same amount as the box was out. That is fixed too.</p>
-<h2>Surface Info on split rows</h2>
-<p>A split row is half a tile tall, so everything below it sits higher than it would on a wall of whole tiles. The selection box had not been told that, and drifted down by the combined shortfall of every half row above the block — on the reported Surface, about 9% of the map height.</p>
+<h1>What's new in Blueprint 4.0</h1>
+<p class="version">Version 4.0 · November 2026</p>
+<p>A half tile stops being half a row and becomes a cabinet with a part number.</p>
+<p>Blueprint has described a short bottom row as "that row, split" since 3.1. It produced a correct pixel map and a parts list ordering two half panels wherever one whole panel hangs — because "the bottom row of CB3 1200, halved" is not a thing anybody can order, and CB3 600 is.</p>
+<p>Screens are now built from real Products, cell by cell. Everything that follows from that — the schedule, the counts, mixed cabinets on one screen, a narrow end column — follows from that one change. Plus everything from 3.9, which never went out: background pictures, per-screen tile numbers, physical size on a Pixel Canvas, and splitting individual tiles.</p>
+<p class="note"><b>Nothing moves</b> Converting a screen changes how it is DESCRIBED, not what it is. Same pixels, same size, same positions — that is asserted on every map the app can draw, not assumed.</p>
+<h2>Real tiles</h2>
+<p>Every cell on a screen now names the cabinet hanging there. Most walls are one cabinet throughout and say nothing about it — but a wall that bottoms out with half panels can now say which half panels.</p>
 <ul>
-<li>The box and its resize handle now sit around the text, at any mix of full and half rows.</li>
-<li>Dragging the block moves it by the distance you dragged, instead of jumping.</li>
-<li>Surfaces with no split rows were never affected and are unchanged.</li>
+<li>Edit ▸ Use Real Tiles… converts a screen that still describes itself the old way. It names every screen and every cabinet it proposes, and it never picks one quietly.</li>
+<li>Where the obvious half exists — CB3 1200 to CB3 600 — it is offered and the app says so.</li>
+<li>Where the only cabinet that fits is another manufacturer’s, it is offered with a warning. Geometrically right is not the same as what you hung.</li>
+<li>Where nothing fits, one is made up from the full cabinet and you are asked to give it the real part name before it reaches a schedule.</li>
 </ul>
-<h3>Nothing else changed</h3>
-<p>No maths, no export, no file format. Shows saved in 3.8 open in 3.2 and later exactly as before.</p>
+<p class="note"><b>The schedule is the point</b> A 19-tile wall used to read "CB3 1200: 15 full, 4 half". It now reads "CB3 1200: 15" and "CB3 600: 4", and the second line is an order.</p>
+<p>Converting is undoable, and it is per screen — there is no all-or-nothing moment. A screen you leave alone keeps working exactly as it did.</p>
+<h2>Building a wall out of what is actually on it</h2>
+<p>Once cells carry cabinets, the editing verb becomes the one you would say out loud.</p>
+<ul>
+<li>Make Row — "make this row CB3 600". A row is one height, so this is a whole-row choice; that was true before, but now for a reason rather than an implementation limit.</li>
+<li>Make Column — the same thing rotated 90°. A narrow end column is as real as a short bottom row, and the old model had no way to say it.</li>
+<li>This Tile — swap one cabinet for another of the same size. A repair, or a different manufacturer’s identical unit. Only cabinets that actually fit are listed, so the menu never offers something it will then refuse.</li>
+<li>Make Tall / Separate — one cabinet covering two rows, for a wall that bottoms out unevenly. It has to be exactly as tall as the two rows together, and the app will not let you build one that is not.</li>
+</ul>
+<p class="note"><b>Two cabinets on one screen</b> Allowed when, and only when, their pitch matches — a screen is one image, so it has one pixel density. A mismatch is refused and points at Working Maps, which is where different densities are meant to be reconciled.</p>
+<h2>Mixing cabinets costs something, and the app says so</h2>
+<p>Two cabinets at the same pitch can still have different shapes, and scaling them independently tears the grid by a pixel. Blueprint now resolves one scale factor for the whole screen, so every cabinet on it is multiplied by the same number and nothing can tear.</p>
+<p>The cost is that fewer percentages land exactly. Compare Scales now says so before you pick one — for example, that mixing two cabinets takes a screen’s exact scales from every 0.52% to every 1.56%. Other percentages still work; they just land approximate, as they always have.</p>
+<p class="note"><b>Nothing changed for an ordinary screen</b> A screen with one cabinet resolves to exactly the numbers it always did. That is checked against every Product in the starter library, at every scale anyone picks.</p>
+<h2>Reviewed before release</h2>
+<p>4.0 went through an independent engineering review in November, and nothing in it shipped until every finding was closed. Most of what the review found were faults in 4.0 itself, caught before anybody saw them — a converted screen that could be drawn at one scale and report another, a half cabinet that could be removed from a Show while a screen was built from it, numbering that issued more numbers than the wall had cabinets. If you are coming from 3.8 you never met any of them, and this paragraph is the only trace they leave.</p>
+<p>A few of the fixes do change things you already had:</p>
+<ul>
+<li>Active Coverage was overstated on any wall with half tiles — it counted every cabinet as a full one. A wall that exactly fills its canvas now reads 100%, not more, and the packing and coverage figures agree with each other again when a screen is a plain rectangle.</li>
+<li>A Surface Info box, or a piece of text, anchored below a half row sat lower on screen than the text it was drawn around. It now sits where the text is, on split rows and on converted screens alike.</li>
+<li>The X and Y boxes in the text inspector now read back the number you typed on a screen built from real tiles, instead of a number derived from a full-height row.</li>
+<li>A damaged or hand-edited Show is refused with a reason rather than crashing or hanging the app — ten specific ways it could do so are now checked as the file is read.</li>
+<li>A Pixel Canvas whose width and height disagree about the pitch now says so, and names the size that would agree. Pixels are square, so one of the two figures cannot be honoured.</li>
+</ul>
+<p class="note"><b>One limit worth knowing</b> A screen built from real tiles resolves at ONE scale, which is what stops a wall of mixed cabinets tearing by a pixel. So a Manual Tile that is not the cabinet’s own shape — 200 px tall for a cabinet that is 100 — has its WIDTH honoured and its height taken from that. The screen reports its scale as approximate and the Review lists it, so it is never silent. A screen still using split rows takes both numbers as typed. The User Guide says this too.</p>
+<h2>Also in this release, from 3.9</h2>
+<p>3.9 was built and tested but never published, so everything in it arrives here.</p>
+<ul>
+<li>A background picture for a Surface, for screens the tile grid cannot describe — a curve, a cut-out, a scenic shape. Flip it, set its opacity, and use it as the screen’s shape so a curved screen stops covering the wall behind it.</li>
+<li>Tile numbers can be switched off on one Surface without touching Map Style, which would take them off every screen.</li>
+<li>A Pixel Canvas has a physical size, with the resulting pitch shown under it. Left unset it stands at 1 mm per pixel, and a canvas left that way AND placed in a Working Map now raises a review item.</li>
+<li>Split individual tiles rather than whole rows, with tile counts to match.</li>
+<li>Save As offers to rename the Show when it has been saved into a different production’s file.</li>
+</ul>
 </div>
 ]]></description>
-            <enclosure url="https://github.com/danefros/DFP-Blueprint-Releases/releases/download/v3.8-b39/DFP-Blueprint-3.8-b39.zip" length="6254823" type="application/octet-stream" sparkle:edSignature="wvN9wjAoSzWYzI20gTO/2e5p2mJlCQQjqbFEXj+OS6Ex8ttGxdPmYJiDP0ZsVgvGpNim3a7vBH6JF1f94Q+9Ag=="/>
+            <enclosure url="https://github.com/danefros/DFP-Blueprint-Releases/releases/download/v4.0-b58/DFP-Blueprint-4.0-b58.zip" length="6566318" type="application/octet-stream" sparkle:edSignature="hqMFRTycnQd3nZWEUeIwosY5Hr8jbo27+79VV3LU27khcbDOa19/ttVfKW/Mo61pZqjlbUJcd8UgvPmG7GwsDA=="/>
         </item>
     </channel>
 </rss>
